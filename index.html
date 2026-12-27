@@ -57,6 +57,20 @@ h2{font-size:22px;margin:0 0 10px;text-align:center}
 .c-kokugo{background:var(--red)}.c-sansu{background:var(--blue)}.c-rika{background:var(--green)}.c-shakai{background:var(--orange)}
 .c-mix{background:linear-gradient(90deg,#ff6b6b,#ff9f2e,#3fbf6f,#4d9bff,#9b6bff)}.c-review{background:#7a8499}
 .wide{grid-column:1/3;min-height:70px}
+.c-romaji{background:linear-gradient(90deg,#6b5bd6,#9b6bff)}.c-rtable{background:#3aa7c9}.c-write{background:#e0761f}
+.rtgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.rtgrid.rt3{grid-template-columns:repeat(3,1fr)}
+.rtc{background:#f3f1ff;border-radius:10px;padding:5px 2px;line-height:1.15;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.rtc b{display:block;font-size:20px}.rtc span{display:block;font-size:17px;font-weight:bold;color:#4a3fb0;font-family:"Helvetica Neue",Arial,sans-serif}.rtc i{display:block;font-size:12px;color:#888;font-style:normal}
+.rtc.empty{background:transparent;box-shadow:none}.rth{font-size:17px;margin:16px 0 8px;text-align:center}.rtnote{padding-left:20px;line-height:1.7}
+.wtabs{display:flex;gap:6px;margin-bottom:8px}.wtabs button{flex:1;background:#eef0f6;border-radius:12px;padding:9px 4px;font-size:16px;font-weight:bold}.wtabs button.on{background:#6b5bd6;color:#fff}
+.wtarget{display:flex;align-items:center;justify-content:space-between;margin:4px 0}.wtarget button{background:#eef0f6;border-radius:12px;width:56px;height:48px;font-size:22px}
+#wlabel{flex:1;text-align:center}.wl{font-size:44px;font-weight:bold;font-family:"Helvetica Neue",Arial,sans-serif;color:#4a3fb0}.wk{font-size:26px;font-weight:bold}
+.wmodel{text-align:center;font-size:15px;color:#555;margin-bottom:6px}.wm{font-size:24px;font-family:"Helvetica Neue",Arial,sans-serif;color:#4a3fb0;letter-spacing:2px}
+.wpad{position:relative;background:#fffdf7;border-radius:14px;box-shadow:inset 0 0 0 2px #e5e1d4;overflow:hidden;touch-action:none}
+.wpad canvas,.wpad svg{position:absolute;left:0;top:0}.wpad svg{pointer-events:none}#wink{touch-action:none}
+.wbtns{display:flex;gap:6px;margin-top:10px}.wbtns button{flex:1;background:#eef0f6;border-radius:12px;padding:12px 4px;font-size:17px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.12)}.wbtns button.go{background:#3fbf6f;color:#fff}
+.wmsg{min-height:28px;text-align:center;font-weight:bold;margin:10px 0 4px;font-size:17px}.wmsg.ok{color:#1f9d55}.wmsg.ng{color:#e2582b}
+
 .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .nav button{background:#fff;border-radius:16px;padding:10px 4px;font-size:15px;font-weight:bold;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .nav button span{display:block;font-size:28px}
@@ -238,6 +252,7 @@ h2{font-size:22px;margin:0 0 10px;text-align:center}
     <button class="big c-shakai" data-m="shakai"><span>🌏</span>社会</button>
     <button class="big c-mix wide" data-m="mix">🎲 ぜんぶミックス<small>4教科からまぜて出るよ</small></button>
     <button class="big c-review wide" data-m="review" id="revbtn">💪 にがてふくしゅう<small id="revtxt"></small></button>
+    <button class="big c-romaji wide" data-go="romaji">🔤 ローマ字のへや<small>もんだい・ローマ字表・書くれんしゅう</small></button>
   </div>
   <div style="height:14px"></div>
   <div class="nav">
@@ -300,6 +315,45 @@ h2{font-size:22px;margin:0 0 10px;text-align:center}
 </section>
 
 <!-- バッジ -->
+
+<!-- ローマ字のへや -->
+<section class="screen" id="romaji">
+  <div class="card"><h2>🔤 ローマ字のへや</h2>
+    <div class="grid">
+      <button class="big c-romaji wide" data-m="romaji">📝 もんだい<small>4つの中からえらぶ(100もん)</small></button>
+      <button class="big c-rtable wide" data-go="rtable">📋 ローマ字表<small>おすと 音が 聞こえるよ</small></button>
+      <button class="big c-write wide" data-go="write">✏️ 書くれんしゅう<small>なぞる・見て書く・ことば</small></button>
+    </div>
+    <p class="small" style="margin:12px 4px 0">このアプリでは、学校で習う2つの書き方のうち「shi・chi・tsu・fu」の書き方を正しい答えにしているよ。もう一つの書き方「si・ti・tu・hu」は、( )の中に書いてあるよ。</p>
+  </div>
+  <button class="back" data-go="home">もどる</button>
+</section>
+
+<section class="screen" id="rtable">
+  <div class="card"><h2>📋 ローマ字表</h2><p class="small" style="text-align:center;margin-top:-4px">字をおすと、音が 聞こえるよ</p>
+    <div class="rtgrid" id="rt1"></div>
+    <h3 class="rth">にごる音・ぱぴぷぺぽ</h3><div class="rtgrid" id="rt2"></div>
+    <h3 class="rth">小さい「ゃ・ゅ・ょ」がつく音</h3><div class="rtgrid rt3" id="rt3"></div>
+    <h3 class="rth">おぼえておこう</h3>
+    <ul class="small rtnote"><li>小さい「っ」は、つぎの子音を2つ重ねるよ。きって → kitte</li><li>「ん」のあとに a・i・u・e・o や y がつづくときは「'」をつけるよ。きんえん → kin'en</li><li>人の名前や地名は、さいしょの字を大文字にするよ。Tanaka・Nagoya</li></ul>
+  </div>
+  <button class="back" data-go="romaji">もどる</button>
+</section>
+
+<section class="screen" id="write">
+  <div class="card"><h2>✏️ 書くれんしゅう</h2>
+    <div class="wtabs"><button data-wm="trace" class="on">なぞる</button><button data-wm="copy">見て書く</button><button data-wm="word">ことば</button></div>
+    <div class="wtabs" id="wcase"><button data-wc="lower" class="on">小文字 a〜z</button><button data-wc="upper">大文字 A〜Z</button></div>
+    <div class="wtarget"><button id="wprev" aria-label="まえの字">◀</button><div id="wlabel"></div><button id="wnext" aria-label="つぎの字">▶</button></div>
+    <div class="wmodel" id="wmodel"></div>
+    <div class="wpad" id="wpad"><canvas id="wguide"></canvas><canvas id="wink"></canvas><svg id="wsvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="wbtns"><button id="wdemo">👀 お手本</button><button id="wclear">🧽 けす</button><button id="wdone" class="go">できた</button></div>
+    <div class="wmsg" id="wmsg"></div>
+    <div class="small" id="wprog" style="text-align:center"></div>
+  </div>
+  <button class="back" data-go="romaji">もどる</button>
+</section>
+
 <section class="screen" id="badges">
   <div class="card"><h2>🏅 バッジずかん <span id="bcount" class="small"></span></h2><div class="blist" id="blist"></div></div>
   <button class="back" data-go="home">もどる</button>
@@ -864,12 +918,114 @@ shakai:[
 ["{公民館|こうみんかん}は、どんなところ?",["地いきの人が集まって、学んだり話し合ったりするところ","お金をあずけるところ","病気を見てもらうところ","電車にのるところ"],"{公民館|こうみんかん}では、地いきの人が習いごとをしたり、会を開いたりするよ。"],
 ["公園のベンチやあそび道具は、だれのもの?",["みんなのもの","作った人のもの","いちばん早く来た人のもの","おとなだけのもの"],"みんなのものなので、大切につかおう。"],
 ],
+romaji:[
+["ローマ字の「ka」は、どの ひらがな?",["か","き","く","こ"],"「ka」は「か」。子音の「k」と、母音の「a」を あわせた 音だよ。"],
+["ローマ字の「ki」は、どの ひらがな?",["き","か","け","こ"],"「ki」は「き」。子音の「k」と、母音の「i」を あわせた 音だよ。"],
+["ローマ字の「su」は、どの ひらがな?",["す","さ","せ","そ"],"「su」は「す」。子音の「s」と、母音の「u」を あわせた 音だよ。"],
+["ローマ字の「se」は、どの ひらがな?",["せ","す","さ","し"],"「se」は「せ」。子音の「s」と、母音の「e」を あわせた 音だよ。"],
+["ローマ字の「to」は、どの ひらがな?",["と","た","て","つ"],"「to」は「と」。子音の「t」と、母音の「o」を あわせた 音だよ。"],
+["ローマ字の「te」は、どの ひらがな?",["て","た","と","ち"],"「te」は「て」。子音の「t」と、母音の「e」を あわせた 音だよ。"],
+["ローマ字の「nu」は、どの ひらがな?",["ぬ","な","ね","の"],"「nu」は「ぬ」。子音の「n」と、母音の「u」を あわせた 音だよ。"],
+["ローマ字の「ne」は、どの ひらがな?",["ね","な","ぬ","に"],"「ne」は「ね」。子音の「n」と、母音の「e」を あわせた 音だよ。"],
+["ローマ字の「ho」は、どの ひらがな?",["ほ","は","へ","ひ"],"「ho」は「ほ」。子音の「h」と、母音の「o」を あわせた 音だよ。"],
+["ローマ字の「he」は、どの ひらがな?",["へ","は","ほ","ひ"],"「he」は「へ」。子音の「h」と、母音の「e」を あわせた 音だよ。"],
+["ローマ字の「mi」は、どの ひらがな?",["み","ま","む","め"],"「mi」は「み」。子音の「m」と、母音の「i」を あわせた 音だよ。"],
+["ローマ字の「mo」は、どの ひらがな?",["も","ま","む","め"],"「mo」は「も」。子音の「m」と、母音の「o」を あわせた 音だよ。"],
+["ローマ字の「ya」は、どの ひらがな?",["や","ゆ","よ","わ"],"「ya」は「や」。子音の「y」と、母音の「a」を あわせた 音だよ。"],
+["ローマ字の「yo」は、どの ひらがな?",["よ","や","ゆ","ろ"],"「yo」は「よ」。子音の「y」と、母音の「o」を あわせた 音だよ。"],
+["ローマ字の「ru」は、どの ひらがな?",["る","ら","れ","ろ"],"「ru」は「る」。子音の「r」と、母音の「u」を あわせた 音だよ。"],
+["ローマ字の「ro」は、どの ひらがな?",["ろ","ら","る","れ"],"「ro」は「ろ」。子音の「r」と、母音の「o」を あわせた 音だよ。"],
+["ローマ字の「wa」は、どの ひらがな?",["わ","や","ら","は"],"「wa」は「わ」。子音の「w」と、母音の「a」を あわせた 音だよ。"],
+["ローマ字の「a」は、どの ひらがな?",["あ","い","う","お"],"「a」は「あ」。あ・い・う・え・お は、a・i・u・e・o の1文字で 書くよ。"],
+["ローマ字の「e」は、どの ひらがな?",["え","い","う","あ"],"「e」は「え」。あ・い・う・え・お は、a・i・u・e・o の1文字で 書くよ。"],
+["ローマ字の「o」は、どの ひらがな?",["お","あ","う","え"],"「o」は「お」。あ・い・う・え・お は、a・i・u・e・o の1文字で 書くよ。"],
+["ローマ字の「shi」は、どの ひらがな?",["し","す","さ","ち"],"「し」は「shi」と書くよ。「si」と書くこともあるよ。"],
+["ローマ字の「chi」は、どの ひらがな?",["ち","し","き","つ"],"「ち」は「chi」と書くよ。「ti」と書くこともあるよ。"],
+["ローマ字の「tsu」は、どの ひらがな?",["つ","す","ち","と"],"「つ」は「tsu」と書くよ。「tu」と書くこともあるよ。"],
+["ローマ字の「fu」は、どの ひらがな?",["ふ","ほ","ぶ","へ"],"「ふ」は「fu」と書くよ。「hu」と書くこともあるよ。"],
+["ローマ字の「ji」は、どの ひらがな?",["じ","ぎ","ず","し"],"「じ」は「ji」と書くよ。「zi」と書くこともあるよ。"],
+["ローマ字の「ga」は、どの ひらがな?",["が","か","ぎ","ご"],"にごる音は、ちがう子音を つかうよ。か(ka)→が(ga)。"],
+["ローマ字の「zo」は、どの ひらがな?",["ぞ","そ","じょ","ど"],"「ぞ」は「zo」と書くよ。「そ(so)」が にごった 音だね。"],
+["ローマ字の「de」は、どの ひらがな?",["で","て","ど","べ"],"「で」は「de」と書くよ。「て(te)」が にごった 音だね。"],
+["ローマ字の「bu」は、どの ひらがな?",["ぶ","ふ","ぷ","む"],"は行が にごると b を つかうよ。ぶ は「bu」。"],
+["ローマ字の「pa」は、どの ひらがな?",["ぱ","ば","は","ま"],"「ぱ」のような 音は p を つかうよ。"],
+["ローマ字の「pi」は、どの ひらがな?",["ぴ","び","ひ","み"],"「ぴ」は「pi」。「び」は「bi」だよ。"],
+["ローマ字の「kya」は、どの ひらがな?",["きゃ","きや","か","きょ"],"「kya」で「きゃ」。「き(ki)」と「や(ya)」を つなげるのでは なく、kya と 書くよ。"],
+["ローマ字の「sha」は、どの ひらがな?",["しゃ","さ","しや","ちゃ"],"「sha」は「しゃ」。「sya」と書くこともあるよ。"],
+["ローマ字の「cho」は、どの ひらがな?",["ちょ","ちよ","しょ","こ"],"「cho」は「ちょ」。「tyo」と書くこともあるよ。"],
+["ローマ字の「ryu」は、どの ひらがな?",["りゅ","りゆ","る","りょ"],"「ryu」で「りゅ」。「り(ri)」と「ゆ(yu)」を つなげるのでは なく、ryu と 書くよ。"],
+["ローマ字の「nya」は、どの ひらがな?",["にゃ","にや","な","にょ"],"「nya」で「にゃ」。「に(ni)」と「や(ya)」を つなげるのでは なく、nya と 書くよ。"],
+["「し」を ローマ字で 書くと どれ?",["shi","sh","chi","shii"],"「し」は「shi」と書くよ。「si」と書くこともあるよ。"],
+["「つ」を ローマ字で 書くと どれ?",["tsu","ts","chu","su"],"「つ」は「tsu」と書くよ。「tu」と書くこともあるよ。"],
+["「ふ」を ローマ字で 書くと どれ?",["fu","fo","pu","bu"],"「ふ」は「fu」と書くよ。「hu」と書くこともあるよ。"],
+["「ちゃ」を ローマ字(このアプリの書き方)で 書くと どれ?",["cha","chya","chi","sha"],"「ちゃ」は「cha」と書くよ。「tya」と書くこともあるよ。"],
+["「じゃ」を ローマ字で 書くと どれ?",["ja","zha","ga","jaa"],"「じゃ」は「ja」と書くよ。「zya」と書くこともあるよ。"],
+["「ん」を ローマ字で 書くと どれ?",["n","nu","un","no"],"このアプリでは「ん」を「n」と書くよ。"],
+["「ぎゅ」を ローマ字で 書くと どれ?",["gyu","giyu","gu","gyo"],"「ぎゅ」は「gyu」。「ぎ(gi)」と「ゆ(yu)」を つなげるのでは なく、gyu と 書くよ。"],
+["小さい「っ」は、ローマ字で どう 書く?",["つぎの 子音の 字を 2つ かさねる","「tsu」と 書く","何も 書かない","「x」を 書く"],"このアプリでは、つぎの音の さいしょの 字を かさねるよ。たとえば「きって」は「kitte」、「がっこう」の「がっ」は「gak」のように k を かさねるよ。"],
+["「きんえん」を「kinen(きねん)」と まちがえない ように 書いたのは どれ?",["kin'en","kine'n","ki'nen","kinen'"],"たとえば「きんえん」は「kin'en」。「きねん(kinen)」と まちがえない ように、しるしを つけるよ。"],
+["ローマ字の「kani」は 何と 読む?",["かに","かね","こに","かいに"],"ローマ字を1音ずつ 区切って 読むと「かに」だよ。"],
+["ローマ字の「neko」は 何と 読む?",["ねこ","ねく","のこ","にこ"],"ローマ字を1音ずつ 区切って 読むと「ねこ」だよ。"],
+["ローマ字の「inu」は 何と 読む?",["いぬ","いの","うぬ","いね"],"ローマ字を1音ずつ 区切って 読むと「いぬ」だよ。"],
+["ローマ字の「hana」は 何と 読む?",["はな","ほな","はの","へな"],"ローマ字を1音ずつ 区切って 読むと「はな」だよ。"],
+["ローマ字の「yama」は 何と 読む?",["やま","よま","やも","ゆま"],"ローマ字を1音ずつ 区切って 読むと「やま」だよ。"],
+["ローマ字の「kuruma」は 何と 読む?",["くるま","くろま","かるま","くるも"],"ローマ字を1音ずつ 区切って 読むと「くるま」だよ。"],
+["ローマ字の「sushi」は 何と 読む?",["すし","すす","すち","そし"],"ローマ字を1音ずつ 区切って 読むと「すし」だよ。"],
+["ローマ字の「tsukue」は 何と 読む?",["つくえ","すくえ","つこえ","ちくえ"],"ローマ字を1音ずつ 区切って 読むと「つくえ」だよ。"],
+["ローマ字の「fune」は 何と 読む?",["ふね","ほね","ふぬ","ぶね"],"ローマ字を1音ずつ 区切って 読むと「ふね」だよ。"],
+["ローマ字の「chizu」は 何と 読む?",["ちず","しず","ちじ","きず"],"ローマ字を1音ずつ 区切って 読むと「ちず」だよ。"],
+["ローマ字の「kingyo」は 何と 読む?",["きんぎょ","きんぎよ","きぎょ","きんご"],"ローマ字を1音ずつ 区切って 読むと「きんぎょ」だよ。"],
+["ローマ字の「densha」は 何と 読む?",["でんしゃ","でんさ","でんしや","てんしゃ"],"ローマ字を1音ずつ 区切って 読むと「でんしゃ」だよ。"],
+["ローマ字の「matte」は 何と 読む?",["まって","まて","まっと","まいて"],"小さい「っ」を あらわすために、つぎの「te」の t を 重ねて「matte」と 書くよ。読むと「まって」だね。"],
+["ローマ字の「rappa」は 何と 読む?",["らっぱ","らぱ","らっぷ","るっぱ"],"ローマ字を1音ずつ 区切って 読むと「らっぱ」だよ。"],
+["ローマ字の「kippu」は 何と 読む?",["きっぷ","きぷ","きっぽ","かっぷ"],"ローマ字を1音ずつ 区切って 読むと「きっぷ」だよ。"],
+["ローマ字の「pan」は 何と 読む?",["ぱん","ぱ","ぱの","ぽん"],"ローマ字を1音ずつ 区切って 読むと「ぱん」だよ。"],
+["ローマ字の「kaeru」は 何と 読む?",["かえる","かいる","けえる","かえろ"],"ローマ字を1音ずつ 区切って 読むと「かえる」だよ。"],
+["ローマ字の「sora」は 何と 読む?",["そら","すら","そろ","さら"],"ローマ字を1音ずつ 区切って 読むと「そら」だよ。"],
+["ローマ字の「mikan」は 何と 読む?",["みかん","みかな","めかん","みけん"],"ローマ字を1音ずつ 区切って 読むと「みかん」だよ。"],
+["ローマ字の「tenki」は 何と 読む?",["てんき","てき","てんけ","たんき"],"ローマ字を1音ずつ 区切って 読むと「てんき」だよ。"],
+["ローマ字の「shashin」は 何と 読む?",["しゃしん","さしん","しやしん","しゃし"],"ローマ字を1音ずつ 区切って 読むと「しゃしん」だよ。"],
+["ローマ字の「jisho」は 何と 読む?",["じしょ","じしよ","じそ","ぎしょ"],"ローマ字を1音ずつ 区切って 読むと「じしょ」だよ。"],
+["ローマ字の「ocha」は 何と 読む?",["おちゃ","おさ","おちや","おしゃ"],"ローマ字を1音ずつ 区切って 読むと「おちゃ」だよ。"],
+["ローマ字の「zasshi」は 何と 読む?",["ざっし","ざし","さっし","ざっち"],"ローマ字を1音ずつ 区切って 読むと「ざっし」だよ。"],
+["ローマ字の「happa」は 何と 読む?",["はっぱ","はぱ","はっぷ","ほっぱ"],"ローマ字を1音ずつ 区切って 読むと「はっぱ」だよ。"],
+["「いす」を ローマ字で 書くと どれ?",["isu","ishu","iso","isuu"],"1音ずつ ローマ字に すると「isu」だよ。"],
+["「あめ」を ローマ字で 書くと どれ?",["ame","amu","ami","aame"],"1音ずつ ローマ字に すると「ame」だよ。"],
+["「くも」を ローマ字で 書くと どれ?",["kumo","kuno","komo","kumu"],"1音ずつ ローマ字に すると「kumo」だよ。"],
+["「たまご」を ローマ字で 書くと どれ?",["tamago","tamgo","tamaga","tamogo"],"1音ずつ ローマ字に すると「tamago」だよ。"],
+["「さくら」を ローマ字で 書くと どれ?",["sakura","sakra","sakula","sakuro"],"1音ずつ ローマ字に すると「sakura」だよ。"],
+["「うさぎ」を ローマ字で 書くと どれ?",["usagi","usagu","usaji","usagai"],"1音ずつ ローマ字に すると「usagi」だよ。"],
+["「すずめ」を ローマ字で 書くと どれ?",["suzume","suzme","sujume","suzumi"],"1音ずつ ローマ字に すると「suzume」だよ。"],
+["「ちかてつ」を ローマ字で 書くと どれ?",["chikatetsu","chikatatsu","chikatetsi","chiketetsu"],"1音ずつ ローマ字に すると「chikatetsu」だよ。"],
+["「ふじさん」を ローマ字で 書くと どれ?",["fujisan","fujisen","fujison","fajisan"],"1音ずつ ローマ字に すると「fujisan」だよ。"],
+["「しんかんせん」を ローマ字で 書くと どれ?",["shinkansen","shinkensen","shinkansan","shinkanson"],"1音ずつ ローマ字に すると「shinkansen」だよ。"],
+["「きゃべつ」を ローマ字で 書くと どれ?",["kyabetsu","kiyabetsu","kyabatsu","kyobetsu"],"1音ずつ ローマ字に すると「kyabetsu」だよ。"],
+["「にんじゃ」を ローマ字で 書くと どれ?",["ninja","ninza","nija","ninjia"],"1音ずつ ローマ字に すると「ninja」だよ。"],
+["「がっき」を ローマ字で 書くと どれ?",["gakki","gaki","gatki","gakkii"],"1音ずつ ローマ字に すると「gakki」だよ。"],
+["「ろっく」を ローマ字で 書くと どれ?",["rokku","roku","rotku","rokkuu"],"1音ずつ ローマ字に すると「rokku」だよ。"],
+["「ちょきん」を ローマ字で 書くと どれ?",["chokin","chikin","choki","chiokin"],"1音ずつ ローマ字に すると「chokin」だよ。"],
+["「みかづき」を ローマ字で 書くと どれ?",["mikazuki","mikadzki","mkazuki","mikazuka"],"1音ずつ ローマ字に すると「mikazuki」だよ。「mikaduki」と書くこともあるよ。"],
+["「りんご」を ローマ字で 書くと どれ?",["ringo","rigo","ringu","rengo"],"1音ずつ ローマ字に すると「ringo」だよ。"],
+["「めだか」を ローマ字で 書くと どれ?",["medaka","madaka","medako","medka"],"1音ずつ ローマ字に すると「medaka」だよ。"],
+["「おにぎり」を ローマ字で 書くと どれ?",["onigiri","onigri","onigili","onijiri"],"1音ずつ ローマ字に すると「onigiri」だよ。"],
+["「ゆきだるま」を ローマ字で 書くと どれ?",["yukidaruma","yukidarma","yukidaruna","yokidaruma"],"1音ずつ ローマ字に すると「yukidaruma」だよ。"],
+["このクイズで、人の 名前や 地名を ローマ字で 書く とき、さいしょの 字は どう する?",["大文字で 書く","小文字で 書く","書かない","ひらがなで 書く"],"たとえば Tanaka、Nagoya のように、さいしょの 字を 大文字に するよ。"],
+["「なごや(地名)」を ローマ字で 正しく 書いたのは どれ?",["Nagoya","nagoya","Nagaya","Nogoya"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Nagoya」と 書くよ。"],
+["「なら(地名)」を ローマ字で 正しく 書いたのは どれ?",["Nara","nara","Nera","Naru"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Nara」と 書くよ。"],
+["「さっぽろ(地名)」を ローマ字で 正しく 書いたのは どれ?",["Sapporo","sapporo","Saporo","SAPPoro"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Sapporo」と 書くよ。"],
+["「ちば(地名)」を ローマ字で 正しく 書いたのは どれ?",["Chiba","chiba","CHiba","Chibaa"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Chiba」と 書くよ。"],
+["「たなか(人の名前)」を ローマ字で 正しく 書いたのは どれ?",["Tanaka","tanaka","TAnaka","Tanak"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Tanaka」と 書くよ。"],
+["「やまだ(人の名前)」を ローマ字で 正しく 書いたのは どれ?",["Yamada","yamada","YAmada","Yamda"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Yamada」と 書くよ。"],
+["「すずき(人の名前)」を ローマ字で 正しく 書いたのは どれ?",["Suzuki","suzuki","SUzuki","Suzki"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Suzuki」と 書くよ。"],
+["「ふくい(地名)」を ローマ字で 正しく 書いたのは どれ?",["Fukui","fukui","Fukuy","FUkui"],"このクイズでは、人の 名前や 地名は さいしょの 字を 大文字にして「Fukui」と 書くよ。"],
+["ローマ字の 大文字「A」の 小文字は どれ?",["a","e","o","d"],"大文字の A の 小文字は a だよ。"],
+],
 /*Q-END*/
 };
 
 /* ===== せってい ===== */
-const SUBJ={kokugo:{n:'国語',e:'📖',c:'var(--red)'},sansu:{n:'算数',e:'🔢',c:'var(--blue)'},rika:{n:'理科',e:'🔬',c:'var(--green)'},shakai:{n:'社会',e:'🌏',c:'var(--orange)'}};
-const SK=Object.keys(SUBJ);
+const SUBJ={kokugo:{n:'国語',e:'📖',c:'var(--red)'},sansu:{n:'算数',e:'🔢',c:'var(--blue)'},rika:{n:'理科',e:'🔬',c:'var(--green)'},shakai:{n:'社会',e:'🌏',c:'var(--orange)'},romaji:{n:'ローマ字',e:'🔤',c:'var(--purple)'}};
+const SK=['kokugo','sansu','rika','shakai'];
 const STEP=[0,300,800,1800,3500];
 const TITLE=['みならい','がんばりや','はかせ','名人','でんせつ'];
 const LINES=[
@@ -895,6 +1051,7 @@ const BADGES=[
 {id:'p_sansu',t:2,e:'🔢',n:'算数パーフェクト',d:'算数でぜんもんせいかい'},
 {id:'p_rika',t:2,e:'🔬',n:'理科パーフェクト',d:'理科でぜんもんせいかい'},
 {id:'p_shakai',t:2,e:'🌏',n:'社会パーフェクト',d:'社会でぜんもんせいかい'},
+{id:'p_romaji',t:2,e:'🔤',n:'ローマ字パーフェクト',d:'ローマ字でぜんもんせいかい'},
 {id:'p_mix',t:2,e:'🎲',n:'ミックスマスター',d:'ミックスでぜんもんせいかい'},
 {id:'all4',t:1,e:'🎒',n:'4教科クリア',d:'4教科ぜんぶであそんだ'},
 {id:'combo3',t:1,e:'🔥',n:'3コンボ',d:'3もんれんぞくせいかい'},
@@ -959,6 +1116,10 @@ const BADGES=[
 {id:'h_kokugo',t:3,e:'📚',n:'国語はかせ',d:'国語の もんだいに ぜんぶ 1かいずつ せいかい',p:()=>[corN('kokugo'),Q['kokugo'].length]},
 {id:'h_sansu',t:3,e:'🧮',n:'算数はかせ',d:'算数の もんだいに ぜんぶ 1かいずつ せいかい',p:()=>[corN('sansu'),Q['sansu'].length]},
 {id:'h_rika',t:3,e:'🔭',n:'理科はかせ',d:'理科の もんだいに ぜんぶ 1かいずつ せいかい',p:()=>[corN('rika'),Q['rika'].length]},
+{id:'h_romaji',t:3,e:'🔤',n:'ローマ字はかせ',d:'ローマ字の もんだいに ぜんぶ 1かいずつ せいかい',p:()=>[corN('romaji'),Q['romaji'].length]},
+{id:'wr_first',t:1,e:'✏️',n:'はじめてのなぞりがき',d:'書くれんしゅうで 字を なぞれた'},
+{id:'wr_l26',t:2,e:'🔡',n:'小文字マスター',d:'小文字を 26字 ぜんぶ なぞれた',p:()=>[Object.keys((S.wr||{}).l||{}).length,26]},
+{id:'wr_u26',t:2,e:'🔠',n:'大文字マスター',d:'大文字を 26字 ぜんぶ なぞれた',p:()=>[Object.keys((S.wr||{}).u||{}).length,26]},
 {id:'h_shakai',t:3,e:'🗺️',n:'社会はかせ',d:'社会の もんだいに ぜんぶ 1かいずつ せいかい',p:()=>[corN('shakai'),Q['shakai'].length]},
 ];
 const HATS=[{id:'h0',n:'なし',e:'',c:0},{id:'h1',n:'リボン',e:'🎀',c:300},{id:'h2',n:'キャップ',e:'🧢',c:300},{id:'h3',n:'シルクハット',e:'🎩',c:450},{id:'h4',n:'はかせぼうし',e:'🎓',c:600},{id:'h5',n:'きゅうじょヘルメット',e:'⛑️',c:600},{id:'h6',n:'おうかん',e:'👑',c:900},{id:'h7',n:'はな',e:'🌸',c:300},{id:'h8',n:'むぎわらぼうし',e:'👒',c:360},{id:'h9',n:'まほうのつえ',e:'🪄',c:540},{id:'h10',n:'クリスマスツリー',e:'🎄',c:600},{id:'h11',n:'ヘッドホン',e:'🎧',c:600},{id:'h12',n:'しょうぼうしのヘルメット',e:'🪖',c:750},{id:'h13',n:'にじのかみかざり',e:'🌈',c:900},{id:'h14',n:'ほしのかんむり',e:'⭐',c:1200},{id:'h15',n:'いちご',e:'🍓',c:300},{id:'h16',n:'よつばのクローバー',e:'🍀',c:300},{id:'h17',n:'ちょうちょ',e:'🦋',c:360},{id:'h18',n:'ふうせん',e:'🎈',c:360},{id:'h19',n:'おにぎり',e:'🍙',c:450},{id:'h20',n:'サッカーボール',e:'⚽',c:450},{id:'h21',n:'カップケーキ',e:'🧁',c:540},{id:'h22',n:'とりのはね',e:'🪶',c:600},{id:'h23',n:'クラッカー',e:'🎉',c:750},{id:'h24',n:'ダイヤモンド',e:'💎',c:2400},{id:'h25',n:'さくらんぼ',e:'🍒',c:300},{id:'h26',n:'きのこ',e:'🍄',c:300},{id:'h27',n:'おんぷ',e:'🎵',c:360},{id:'h28',n:'すず',e:'🔔',c:360},{id:'h29',n:'ぺろぺろキャンディ',e:'🍭',c:450},{id:'h30',n:'すいか',e:'🍉',c:450},{id:'h31',n:'かいがら',e:'🐚',c:540},{id:'h32',n:'かぼちゃ',e:'🎃',c:600},{id:'h33',n:'かみなり',e:'⚡',c:900},{id:'h34',n:'すいしょうだま',e:'🔮',c:3000}];
@@ -972,7 +1133,7 @@ const SAY_NG=['おしい! つぎはできるよ','だいじょうぶ、おぼえ
 
 /* ===== ほぞん ===== */
 const KEY='wakuwaku_quiz_v1';
-const DEF={qv:2,goldN:0,cor:{},total:0,coin:0,badges:{},days:[],wrong:{},seen:{},played:{},plays:0,okN:0,owned:{h0:1,b0:1},hat:'h0',fuku:'f0',kutsu:'k0',mochi:'m0',bg:'b0',mute:false,hist:[],evo:{},line:0,show:0,start:{0:0},reach:{0:0}};
+const DEF={qv:2,wr:{l:{},u:{}},goldN:0,cor:{},total:0,coin:0,badges:{},days:[],wrong:{},seen:{},played:{},plays:0,okN:0,owned:{h0:1,b0:1},hat:'h0',fuku:'f0',kutsu:'k0',mochi:'m0',bg:'b0',mute:false,hist:[],evo:{},line:0,show:0,start:{0:0},reach:{0:0}};
 let S=load();migrate();
 /* 記録をはじめる前に進化していた姿は 'pre'(日付なし) */
 function migrate(){if(S.qv!==2){S.qv=2;S.seen={};S.wrong={};S.cor={}}if(!Array.isArray(S.hist))S.hist=[];if(!S.evo||typeof S.evo!=='object')S.evo={};
@@ -1014,7 +1175,7 @@ function streakDays(){let n=0;const d=new Date();if(!S.days.includes(dstr(d)))d.
 function charaHTML(){const l={e:LINES[S.show].s[Math.max(0,stageOf(S.show))][0]},h=HATS.find(x=>x.id===S.hat)||HATS[0];const g=(A,id,c)=>{const x=A.find(y=>y.id===id);return x&&x.e?'<span class="'+c+'">'+(x.h||x.f?'<span'+hue(x)+'>'+x.e+'</span>':x.e)+'</span>':''};return (h.e?'<span class="hat">'+h.e+'</span>':'')+l.e+g(FUKU,S.fuku,'fuku')+g(KUTSU,S.kutsu,'kutsu')+g(MOCHI,S.mochi,'mochi')}
 function react(el,cls){el.classList.remove('jump','sad');void el.offsetWidth;el.classList.add(cls)}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);document.body.classList.remove('rainbow');$('flames').classList.remove('on');
-  if(id==='home')renderHome();if(id==='badges')renderBadges();if(id==='calendar')renderCal();if(id==='shop')renderShop();if(id==='record')renderRecord();if(id==='album')renderAlbum()}
+  if(id==='home')renderHome();if(id==='badges')renderBadges();if(id==='calendar')renderCal();if(id==='shop')renderShop();if(id==='record')renderRecord();if(id==='album')renderAlbum();if(id==='rtable')renderRTable();if(id==='write'){W.mode='trace';wReset();setTimeout(wRender,30)}}
 
 /* ===== おと ===== */
 let AC=null;
@@ -1101,7 +1262,7 @@ function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^ja/i.te
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function sayEx(q){
  if(S.mute||!window.speechSynthesis)return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('こたえは、'+plain(q.ch[0])+'。'+plain(q.ex));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}
+ try{speechSynthesis.cancel();const tx=q.s==='romaji'?plain(q.ex).replace(/[A-Za-z'.!-]+/g,''):'こたえは、'+plain(q.ch[0])+'。'+plain(q.ex);const u=new SpeechSynthesisUtterance(tx);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}
 }
 function stopSay(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}clearInterval(G&&G.lockT)}
 function lockNext(sec){
@@ -1224,7 +1385,7 @@ function playEvents(evs){evs.forEach(e=>{
  ovPush({em:B[0],hd:e.a===0?'うまれた!':(last?'でんせつに しんかした!':'しんかした!'),tx,fx:()=>{SFX.fanfare();confetti(200);fireworks(last?8:5)}})})}
 
 /* ===== せいせき ===== */
-const MODE={kokugo:{n:'国語',c:'#ff6b6b'},sansu:{n:'算数',c:'#4d9bff'},rika:{n:'理科',c:'#3fbf6f'},shakai:{n:'社会',c:'#ff9f2e'},mix:{n:'ミックス',c:'#9b6bff'},review:{n:'ふくしゅう',c:'#7a8499'}};
+const MODE={kokugo:{n:'国語',c:'#ff6b6b'},sansu:{n:'算数',c:'#4d9bff'},rika:{n:'理科',c:'#3fbf6f'},shakai:{n:'社会',c:'#ff9f2e'},romaji:{n:'ローマ字',c:'#6b5bd6'},mix:{n:'ミックス',c:'#9b6bff'},review:{n:'ふくしゅう',c:'#7a8499'}};
 let histShow=20;
 function jdate(t,withTime){const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+(withTime?' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'):'')}
 function renderRecord(){
@@ -1298,6 +1459,141 @@ function shopClick(e){const b=e.target.closest('button');if(!b)return;const t=b.
  save();document.documentElement.style.setProperty('--bg',(BGS.find(x=>x.id===S.bg)||BGS[0]).v);renderShop()}
 
 /* ===== ボタン ===== */
+/* ===== ローマ字のへや ===== */
+const RT_SEION=[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi','si'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi','ti'],['つ','tsu','tu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu','hu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],null,['ゆ','yu'],null,['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],null,null,null,['を','o','wo'],['ん','n'],null,null,null,null];
+const RT_DAKU=[['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],['ざ','za'],['じ','ji','zi'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],['だ','da'],null,null,['で','de'],['ど','do'],['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']];
+const RT_YOON=[['きゃ','kya'],['きゅ','kyu'],['きょ','kyo'],['しゃ','sha','sya'],['しゅ','shu','syu'],['しょ','sho','syo'],['ちゃ','cha','tya'],['ちゅ','chu','tyu'],['ちょ','cho','tyo'],['にゃ','nya'],['にゅ','nyu'],['にょ','nyo'],['ひゃ','hya'],['ひゅ','hyu'],['ひょ','hyo'],['みゃ','mya'],['みゅ','myu'],['みょ','myo'],['りゃ','rya'],['りゅ','ryu'],['りょ','ryo'],['ぎゃ','gya'],['ぎゅ','gyu'],['ぎょ','gyo'],['じゃ','ja','zya'],['じゅ','ju','zyu'],['じょ','jo','zyo'],['びゃ','bya'],['びゅ','byu'],['びょ','byo'],['ぴゃ','pya'],['ぴゅ','pyu'],['ぴょ','pyo']];
+function sayKana(k){if(S.mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function renderRTable(){
+ const cell=c=>c?'<button class="rtc" data-k="'+c[0]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span>'+(c[2]?'<i>('+c[2]+')</i>':'')+'</button>':'<div class="rtc empty"></div>';
+ $('rt1').innerHTML=RT_SEION.map(cell).join('');$('rt2').innerHTML=RT_DAKU.map(cell).join('');$('rt3').innerHTML=RT_YOON.map(cell).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.rtc[data-k]');if(b)sayKana(b.dataset.k)});
+
+/* 4本線の字(高さ100:10=上の線 35=2本目 60=きほんの線 85=いちばん下) */
+const LET={
+a:{w:50,s:['M38 40 C30 32 10 34 10 48 C10 62 32 63 38 53','M40 35 L40 60']},
+b:{w:50,s:['M10 10 L10 60','M10 47 C14 33 40 33 40 48 C40 63 14 63 10 52']},
+c:{w:48,s:['M40 40 C33 32 10 34 10 48 C10 62 33 64 40 55']},
+d:{w:50,s:['M38 40 C30 32 10 34 10 48 C10 62 32 63 38 53','M40 10 L40 60']},
+e:{w:50,s:['M10 48 L40 48 C40 33 12 31 10 46 C8 62 32 65 40 56']},
+f:{w:42,s:['M38 14 C32 7 20 9 20 20 L20 60','M8 35 L34 35']},
+g:{w:50,s:['M38 40 C30 32 10 34 10 47 C10 60 32 61 38 52','M40 35 L40 76 C40 88 16 89 11 79']},
+h:{w:48,s:['M10 10 L10 60','M10 46 C14 33 38 32 38 46 L38 60']},
+i:{w:30,s:['M15 35 L15 60','M15 22 L15 24']},
+j:{w:34,s:['M22 35 L22 76 C22 88 8 88 5 80','M22 22 L22 24']},
+k:{w:46,s:['M10 10 L10 60','M36 35 L12 49 L38 60']},
+l:{w:30,s:['M15 10 L15 60']},
+m:{w:68,s:['M10 35 L10 60','M10 45 C12 33 34 32 34 45 L34 60','M34 45 C36 33 58 32 58 45 L58 60']},
+n:{w:48,s:['M10 35 L10 60','M10 45 C13 33 38 32 38 46 L38 60']},
+o:{w:50,s:['M25 35 C8 35 8 60 25 60 C42 60 42 35 25 35']},
+p:{w:50,s:['M10 35 L10 85','M10 46 C14 33 40 33 40 48 C40 63 14 63 10 52']},
+q:{w:50,s:['M38 40 C30 32 10 34 10 48 C10 62 32 63 38 53','M40 35 L40 85']},
+r:{w:42,s:['M10 35 L10 60','M10 47 C14 36 26 33 36 37']},
+s:{w:48,s:['M38 39 C32 32 12 33 12 41 C12 49 38 46 38 54 C38 63 16 63 10 56']},
+t:{w:42,s:['M20 15 L20 54 C20 61 30 62 36 57','M8 35 L34 35']},
+u:{w:48,s:['M10 35 L10 50 C10 63 36 63 38 48','M38 35 L38 60']},
+v:{w:48,s:['M8 35 L24 60 L40 35']},
+w:{w:60,s:['M6 35 L18 60 L30 37 L42 60 L54 35']},
+x:{w:48,s:['M10 35 L38 60','M38 35 L10 60']},
+y:{w:48,s:['M8 35 L24 60','M40 35 L18 85']},
+z:{w:48,s:['M10 35 L38 35 L10 60 L40 60']},
+A:{w:50,s:['M25 10 L6 60','M25 10 L44 60','M13 42 L37 42']},
+B:{w:50,s:['M10 10 L10 60','M10 10 L28 10 C42 10 42 34 28 34 L10 34','M10 34 L30 34 C46 34 46 60 30 60 L10 60']},
+C:{w:50,s:['M42 18 C36 8 10 6 8 34 C6 62 36 62 42 50']},
+D:{w:50,s:['M10 10 L10 60','M10 10 L22 10 C46 10 46 60 22 60 L10 60']},
+E:{w:46,s:['M10 10 L10 60','M10 10 L38 10','M10 34 L34 34','M10 60 L38 60']},
+F:{w:46,s:['M10 10 L10 60','M10 10 L38 10','M10 34 L34 34']},
+G:{w:52,s:['M42 18 C36 8 10 6 8 34 C6 62 38 64 42 46 L42 36','M28 36 L42 36']},
+H:{w:50,s:['M10 10 L10 60','M40 10 L40 60','M10 34 L40 34']},
+I:{w:30,s:['M15 10 L15 60']},
+J:{w:44,s:['M34 10 L34 46 C34 64 10 64 8 50']},
+K:{w:48,s:['M10 10 L10 60','M40 10 L10 40','M20 31 L42 60']},
+L:{w:44,s:['M10 10 L10 60 L38 60']},
+M:{w:56,s:['M8 60 L8 10','M8 10 L28 46 L48 10','M48 10 L48 60']},
+N:{w:50,s:['M10 60 L10 10','M10 10 L40 60','M40 60 L40 10']},
+O:{w:52,s:['M26 10 C4 10 4 60 26 60 C48 60 48 10 26 10']},
+P:{w:48,s:['M10 10 L10 60','M10 10 L28 10 C44 10 44 36 28 36 L10 36']},
+Q:{w:52,s:['M26 10 C4 10 4 60 26 60 C48 60 48 10 26 10','M30 46 L46 64']},
+R:{w:48,s:['M10 10 L10 60','M10 10 L28 10 C44 10 44 36 28 36 L10 36','M26 36 L42 60']},
+S:{w:48,s:['M40 18 C34 8 12 8 12 20 C12 34 40 32 40 46 C40 62 14 62 8 52']},
+T:{w:50,s:['M8 10 L42 10','M25 10 L25 60']},
+U:{w:50,s:['M10 10 L10 44 C10 64 40 64 40 44 L40 10']},
+V:{w:50,s:['M6 10 L25 60 L44 10']},
+W:{w:60,s:['M4 10 L16 60 L30 18 L44 60 L56 10']},
+X:{w:50,s:['M8 10 L42 60','M42 10 L8 60']},
+Y:{w:50,s:['M8 10 L25 36','M42 10 L25 36 L25 60']},
+Z:{w:50,s:['M8 10 L42 10 L8 60 L42 60']}
+};
+const WWORDS=[['ねこ','neko'],['いぬ','inu'],['そら','sora'],['さかな','sakana'],['すし','sushi'],['きって','kitte'],['ちず','chizu'],['でんしゃ','densha'],['つくえ','tsukue'],['ふね','fune'],['たなか(人の名前)','Tanaka'],['なごや(地名)','Nagoya'],['なら(地名)','Nara'],['さっぽろ(地名)','Sapporo']];
+const LOWER='abcdefghijklmnopqrstuvwxyz'.split(''),UPPER='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const W={mode:'trace',cs:'lower',idx:0,widx:0,strokes:[],cur:null,s:1,ox:0,oy:0,checked:false,anim:0};
+function wText(){return W.mode==='word'?WWORDS[W.widx][1]:(W.cs==='lower'?LOWER:UPPER)[W.idx]}
+function wLayout(text){const items=[];let x=0;text.split('').forEach(ch=>{const L=LET[ch];if(!L)return;items.push({ch,x});x+=L.w+4});return{items,w:Math.max(x-4,1)}}
+function wSize(){const pad=$('wpad'),W0=pad.clientWidth||320,H0=W.mode==='word'?Math.min(260,Math.round(W0*0.62)):Math.min(380,Math.round(W0*0.8));return[W0,H0]}
+function wPrep(){
+ const [Wd,Hd]=wSize(),dpr=window.devicePixelRatio||1;['wguide','wink'].forEach(id=>{const c=$(id);c.width=Wd*dpr;c.height=Hd*dpr;c.style.width=Wd+'px';c.style.height=Hd+'px'});
+ $('wpad').style.height=Hd+'px';const svg=$('wsvg');svg.setAttribute('viewBox','0 0 '+Wd+' '+Hd);svg.style.width=Wd+'px';svg.style.height=Hd+'px';
+ const lay=wLayout(wText());let s=Hd/100;if(lay.w*s>Wd-16)s=(Wd-16)/lay.w;W.s=s;W.ox=(Wd-lay.w*s)/2;W.oy=(Hd-100*s)/2;W.lay=lay;W.Wd=Wd;W.Hd=Hd;W.dpr=dpr;
+}
+function wPaths(ctx,lw,col){W.lay.items.forEach(it=>{LET[it.ch].s.forEach(d=>{ctx.save();ctx.setTransform(W.s*W.dpr,0,0,W.s*W.dpr,(W.ox+it.x*W.s)*W.dpr,W.oy*W.dpr);ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=col;ctx.stroke(new Path2D(d));ctx.restore()})})}
+function wDrawGuide(){
+ const c=$('wguide'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(W.dpr,0,0,W.dpr,0,0);
+ [[10,'#9aa3b5',1.5,[]],[35,'#b8c0cf',1.2,[6,5]],[60,'#ff7a7a',2,[]],[85,'#9aa3b5',1.5,[]]].forEach(([y,col,lw,dash])=>{x.strokeStyle=col;x.lineWidth=lw;x.setLineDash(dash);x.beginPath();x.moveTo(6,W.oy+y*W.s);x.lineTo(W.Wd-6,W.oy+y*W.s);x.stroke()});x.setLineDash([]);
+ if(W.mode==='trace')wPaths(x,7,'#d9dee8');
+}
+function wDrawInk(){const c=$('wink'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(W.dpr,0,0,W.dpr,0,0);
+ x.strokeStyle='#2b4cdb';x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(4,6*W.s);
+ W.strokes.forEach(st=>{x.beginPath();st.forEach((p,i)=>{const X=W.ox+p[0]*W.s,Y=W.oy+p[1]*W.s;i?x.lineTo(X,Y):x.moveTo(X,Y)});if(st.length===1){const X=W.ox+st[0][0]*W.s,Y=W.oy+st[0][1]*W.s;x.lineTo(X+.1,Y)}x.stroke()})}
+function wNumbers(){const svg=$('wsvg');svg.innerHTML='';W.lbl=[];if(W.mode!=='trace')return;const ns='http://www.w3.org/2000/svg';
+ W.lay.items.forEach(it=>{LET[it.ch].s.forEach((d,k)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('transform','translate('+(W.ox+it.x*W.s)+','+W.oy+') scale('+W.s+')');svg.appendChild(p);
+  const L=p.getTotalLength(),tr=v=>{const q=p.getPointAtLength(v);return[W.ox+(it.x+q.x)*W.s,W.oy+q.y*W.s]};svg.removeChild(p);
+  const a=tr(0),a2=tr(Math.min(L,2)),m1=tr(L*.5),m2=tr(Math.min(L,L*.5+3)),ang=Math.atan2(m2[1]-m1[1],m2[0]-m1[0]);
+  let dx=a2[0]-a[0],dy=a2[1]-a[1],dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;if(L<4){dx=0;dy=1}
+  let cx=a[0]-dx*16,cy=a[1]-dy*16;(W.lbl=W.lbl||[]).forEach(q=>{if(Math.hypot(q[0]-cx,q[1]-cy)<22){cx+=22}});W.lbl.push([cx,cy]);
+  const g=document.createElementNS(ns,'g');g.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#ff9f2e"/><text x="'+cx+'" y="'+(cy+4.5)+'" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">'+(k+1)+'</text>'+(L>8?'<path d="M-7 -6 L6 0 L-7 6 Z" fill="#ff9f2e" transform="translate('+m1[0]+','+m1[1]+') rotate('+(ang*180/Math.PI)+')"/>':'');svg.appendChild(g)})})}
+function wRender(){wPrep();wDrawGuide();wDrawInk();wNumbers();
+ const t=wText();$('wlabel').innerHTML=W.mode==='word'?'<span class="wk">'+WWORDS[W.widx][0]+'</span>':'<span class="wl">'+t+'</span>';
+ $('wmodel').innerHTML=W.mode==='trace'?'うすい字を、番号のじゅんに なぞろう':(W.mode==='copy'?'お手本: <b class="wm">'+t+'</b> を 見て 書こう':'お手本: <b class="wm">'+t+'</b> を 書こう');
+ $('wcase').style.display=W.mode==='word'?'none':'';document.querySelectorAll('[data-wm]').forEach(b=>b.classList.toggle('on',b.dataset.wm===W.mode));document.querySelectorAll('[data-wc]').forEach(b=>b.classList.toggle('on',b.dataset.wc===W.cs));
+ $('wdone').textContent=W.mode==='trace'?'できた':'こたえ';
+ const S2=S.wr||{l:{},u:{}};$('wprog').textContent='なぞれた字  小文字 '+Object.keys(S2.l).length+'/26  ・  大文字 '+Object.keys(S2.u).length+'/26';
+}
+function wReset(){W.strokes=[];W.checked=false;cancelAnimationFrame(W.anim);clearTimeout(W.demoT);$('wmsg').textContent='';$('wmsg').className='wmsg'}
+function wPos(e){const r=$('wink').getBoundingClientRect();return[(e.clientX-r.left-W.ox)/W.s,(e.clientY-r.top-W.oy)/W.s]}
+function wMask(draw){const c=document.createElement('canvas'),sc=.5;c.width=Math.round(W.Wd*sc);c.height=Math.round(W.Hd*sc);const x=c.getContext('2d');draw(x,sc);return x.getImageData(0,0,c.width,c.height).data}
+function wLetterMask(lw){return wMask((x,sc)=>{W.lay.items.forEach(it=>LET[it.ch].s.forEach(d=>{x.save();x.setTransform(W.s*sc,0,0,W.s*sc,(W.ox+it.x*W.s)*sc,W.oy*sc);x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#000';x.stroke(new Path2D(d));x.restore()}))})}
+function wInkMask(lw){return wMask((x,sc)=>{x.save();x.setTransform(W.s*sc,0,0,W.s*sc,W.ox*sc,W.oy*sc);x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#000';W.strokes.forEach(st=>{x.beginPath();st.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(st.length===1)x.lineTo(st[0][0]+.1,st[0][1]);x.stroke()});x.restore()})}
+function wScore(){const core=wLetterMask(2.5),zone=wLetterMask(18),ink=wInkMask(13),ink2=wInkMask(5);let c=0,cc=0,o=0,oo=0;
+ for(let i=3;i<core.length;i+=8){if(core[i]){c++;if(ink[i])cc++}if(ink2[i]){o++;if(!zone[i])oo++}}return{cov:c?cc/c:0,out:o?oo/o:1}}
+function wDone(){if(!W.strokes.length){$('wmsg').textContent='まず、字を 書いてみよう';return}
+ cancelAnimationFrame(W.anim);clearTimeout(W.demoT);if(W.mode==='trace')wNumbers();else{const svg=$('wsvg'),ns='http://www.w3.org/2000/svg';svg.innerHTML='';W.lay.items.forEach(it=>LET[it.ch].s.forEach(d=>{const q=document.createElementNS(ns,'path');q.setAttribute('d',d);q.setAttribute('fill','none');q.setAttribute('stroke','rgba(235,40,40,.9)');q.setAttribute('stroke-width','2.2');q.setAttribute('stroke-linecap','round');q.setAttribute('stroke-dasharray','4 3');q.setAttribute('transform','translate('+(W.ox+it.x*W.s)+','+W.oy+') scale('+W.s+')');svg.appendChild(q)}))}
+ const r=wScore();W.checked=true;wDrawGuide();
+ if(W.mode==='trace'){
+  if(r.cov>=.82&&r.out<=.22){SFX.ok&&SFX.ok();$('wmsg').textContent='⭐ じょうずに なぞれたね!';$('wmsg').className='wmsg ok';
+   S.wr=S.wr||{l:{},u:{}};const key=W.cs==='lower'?'l':'u',ch=wText();
+   if(!S.wr[key][ch]){S.wr[key][ch]=1;S.total+=3;S.coin+=3;$('wmsg').textContent+=' (+3ポイント)'}
+   const gw=(id,em,nm)=>{if(!S.badges[id]){S.badges[id]=1;setTimeout(()=>ovPush({em,hd:'バッジをゲット!',tx:'「'+nm+'」のバッジをもらったよ',fx:SFX.gold}),600)}};
+   gw('wr_first','✏️','はじめてのなぞりがき');if(Object.keys(S.wr.l).length>=26)gw('wr_l26','🔡','小文字マスター');if(Object.keys(S.wr.u).length>=26)gw('wr_u26','🔠','大文字マスター');
+   save();wRender();W.checked=true;wDrawGuide();
+  }else{SFX.ng&&SFX.ng();$('wmsg').textContent=r.cov<.82?'もう少し! うすい字の 上を ぜんぶ なぞろう':'うすい字から はみ出さないように なぞろう';$('wmsg').className='wmsg ng'}
+ }else{$('wmsg').innerHTML='赤い線が お手本だよ。くらべてみよう '+(r.cov>=.7&&r.out<=.35?'<b>👍 よく書けたね!</b>':'<b>もういちど 書いてみよう</b>');$('wmsg').className='wmsg'}
+}
+function wDemo(){wReset();wDrawGuide();wDrawInk();const svg=$('wsvg');svg.innerHTML='';const ns='http://www.w3.org/2000/svg',list=[];
+ W.lay.items.forEach(it=>LET[it.ch].s.forEach(d=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#ff9f2e');p.setAttribute('stroke-width','6');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('transform','translate('+(W.ox+it.x*W.s)+','+W.oy+') scale('+W.s+')');svg.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;list.push([p,L])}));
+ let k=0,t0=0;const step=ts=>{if(k>=list.length){W.demoT=setTimeout(()=>{if(W.mode==='trace')wNumbers();else svg.innerHTML=''},900);return}if(!t0)t0=ts;const [p,L]=list[k],dur=Math.max(350,L*14),f=Math.min(1,(ts-t0)/dur);p.style.strokeDashoffset=L*(1-f);if(f>=1){k++;t0=0}W.anim=requestAnimationFrame(step)};W.anim=requestAnimationFrame(step)}
+(function wInit(){const ink=$('wink');
+ ink.addEventListener('pointerdown',e=>{e.preventDefault();ink.setPointerCapture(e.pointerId);if(W.anim){cancelAnimationFrame(W.anim);clearTimeout(W.demoT);W.anim=0;if(W.mode==='trace')wNumbers();else $('wsvg').innerHTML=''}W.cur=[wPos(e)];W.strokes.push(W.cur);wDrawInk()});
+ ink.addEventListener('pointermove',e=>{if(!W.cur)return;e.preventDefault();const p=wPos(e),l=W.cur[W.cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.8){W.cur.push(p);wDrawInk()}});
+ const up=()=>{W.cur=null};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up);
+ document.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{SFX.click();W.mode=b.dataset.wm;wReset();wRender()});
+ document.querySelectorAll('[data-wc]').forEach(b=>b.onclick=()=>{SFX.click();W.cs=b.dataset.wc;W.idx=0;wReset();wRender()});
+ $('wprev').onclick=()=>{SFX.click();if(W.mode==='word')W.widx=(W.widx+WWORDS.length-1)%WWORDS.length;else W.idx=(W.idx+25)%26;wReset();wRender()};
+ $('wnext').onclick=()=>{SFX.click();if(W.mode==='word')W.widx=(W.widx+1)%WWORDS.length;else W.idx=(W.idx+1)%26;wReset();wRender()};
+ $('wclear').onclick=()=>{SFX.click();wReset();wRender()};$('wdemo').onclick=()=>{SFX.click();wDemo()};$('wdone').onclick=()=>wDone();
+ window.addEventListener('resize',()=>{if($('write').classList.contains('on'))wRender()});
+})();
+
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SFX.click();start(b.dataset.m)});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.go)});
 $('choices').onclick=e=>{const b=e.target.closest('.choice');if(b)answer(+b.dataset.k,b)};

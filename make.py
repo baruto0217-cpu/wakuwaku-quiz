@@ -6,7 +6,7 @@ q = runpy.run_path(os.path.join(here, '問題', 'q3.py'))
 bad = []
 lines = ['/*Q-START*/']
 seen = set()
-for key in ['kokugo', 'sansu', 'rika', 'shakai']:
+for key in ['kokugo', 'sansu', 'rika', 'shakai', 'romaji']:
     lines.append(key + ':[')
     for i, item in enumerate(q[key]):
         if not (len(item[1]) == 4 and len(set(item[1])) == 4):
@@ -32,4 +32,4 @@ a = s.index('/*Q-START*/'); b = s.index('/*Q-END*/') + len('/*Q-END*/')
 s = s[:a] + '\n'.join(lines) + s[b:]
 open(p, 'w', encoding='utf-8').write(s)
 shutil.copy(p, os.path.join(here, 'index.html'))
-print('OK', {k: len(q[k]) for k in ['kokugo', 'sansu', 'rika', 'shakai']})
+print('OK', {k: len(q[k]) for k in ['kokugo', 'sansu', 'rika', 'shakai', 'romaji']})
